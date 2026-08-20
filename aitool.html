@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draft — notes to email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2ECDD;
+    --paper-line: #DCD3BC;
+    --ink: #1E2A44;
+    --ink-soft: #4A5570;
+    --wax: #A5372A;
+    --wax-dark: #7C281E;
+    --gold: #9C7A3C;
+    --card: #FBF8F0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding:48px 24px 80px;
+  }
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+  }
+  header{
+    text-align:center;
+    margin-bottom:48px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:40px;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  header p{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:440px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+  .desk{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .desk{grid-template-columns:1fr;}
+  }
+  .pad{
+    background:
+      repeating-linear-gradient(var(--card), var(--card) 27px, var(--paper-line) 28px);
+    border:1px solid var(--paper-line);
+    border-radius:2px;
+    padding:24px 22px;
+    position:relative;
+    box-shadow: 3px 3px 0 rgba(30,42,68,0.05);
+  }
+  .pad::before{
+    content:"";
+    position:absolute;
+    left:44px; top:0; bottom:0;
+    width:1px;
+    background:rgba(165,55,42,0.25);
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:14px;
+    padding-left:24px;
+  }
+  textarea{
+    width:100%;
+    min-height:220px;
+    border:none;
+    background:transparent;
+    resize:vertical;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    line-height:28px;
+    color:var(--ink);
+    padding-left:24px;
+    outline:none;
+  }
+  textarea::placeholder{color:#A9A48C;}
+  .tone-row{
+    display:flex;
+    gap:8px;
+    padding-left:24px;
+    margin-top:6px;
+    flex-wrap:wrap;
+  }
+  .tone-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    border:1px solid var(--paper-line);
+    background:var(--paper);
+    color:var(--ink-soft);
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+  }
+  .tone-btn.active{
+    background:var(--ink);
+    color:var(--card);
+    border-color:var(--ink);
+  }
+  .seal-row{
+    display:flex;
+    justify-content:center;
+    margin:26px 0;
+  }
+  .seal{
+    width:88px;height:88px;
+    border-radius:50%;
+    background:var(--wax);
+    color:#F6E9CE;
+    border:none;
+    cursor:pointer;
+    font-family:'Fraunces', serif;
+    font-size:13px;
+    letter-spacing:0.03em;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 3px 0 var(--wax-dark), 0 6px 14px rgba(124,40,30,0.35);
+    transition:transform 0.12s ease;
+  }
+  .seal:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wax-dark);}
+  .seal:disabled{opacity:0.55;cursor:progress;}
+  .letter{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-radius:2px;
+    padding:30px 32px;
+    min-height:302px;
+    box-shadow: -3px 3px 0 rgba(30,42,68,0.05);
+    position:relative;
+  }
+  .letterhead{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:10px;
+    margin-bottom:18px;
+  }
+  .letterhead span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .letter-body{
+    font-family:'Fraunces', serif;
+    font-size:16.5px;
+    line-height:1.75;
+    color:var(--ink);
+    white-space:pre-wrap;
+  }
+  .letter-body.empty{
+    color:#A9A48C;
+    font-style:italic;
+    font-size:15px;
+  }
+  .copy-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:16px;
+  }
+  .copy-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background:none;
+    border:1px solid var(--paper-line);
+    color:var(--ink-soft);
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    display:none;
+  }
+  .error{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--wax-dark);
+    text-align:center;
+    margin-top:16px;
+    display:none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Draft</p>
+    <h1>Rough notes, polished email</h1>
+    <p>Jot down what you mean to say. Pick a tone. Press the seal.</p>
+  </header>
+
+  <div class="desk">
+    <div class="pad">
+      <span class="tag">Your notes</span>
+      <textarea id="notes" placeholder="e.g. tell sarah the report is late, need 2 more days, blame the vendor data being wrong, still confident in the numbers"></textarea>
+      <div class="tone-row" id="tones">
+        <button class="tone-btn active" data-tone="professional">Professional</button>
+        <button class="tone-btn" data-tone="warm">Warm</button>
+        <button class="tone-btn" data-tone="direct">Direct</button>
+        <button class="tone-btn" data-tone="apologetic">Apologetic</button>
+      </div>
+    </div>
+
+    <div class="letter">
+      <div class="letterhead">
+        <span>Draft</span>
+        <span id="wordcount">0 words</span>
+      </div>
+      <div class="letter-body empty" id="output">Your polished email will appear here.</div>
+      <div class="copy-row">
+        <button class="copy-btn" id="copyBtn">Copy email</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="seal-row">
+    <button class="seal" id="sealBtn">Polish it</button>
+  </div>
+  <p class="error" id="errorMsg">Couldn't reach the model. Try again in a moment.</p>
+</div>
+
+<script>
+let tone = 'professional';
+document.getElementById('tones').addEventListener('click', (e) => {
+  if(!e.target.classList.contains('tone-btn')) return;
+  document.querySelectorAll('.tone-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  tone = e.target.dataset.tone;
+});
+
+const sealBtn = document.getElementById('sealBtn');
+const output = document.getElementById('output');
+const copyBtn = document.getElementById('copyBtn');
+const errorMsg = document.getElementById('errorMsg');
+const wordcount = document.getElementById('wordcount');
+
+sealBtn.addEventListener('click', async () => {
+  const notes = document.getElementById('notes').value.trim();
+  errorMsg.style.display = 'none';
+
+  if(!notes){
+    errorMsg.textContent = 'Write a few notes first.';
+    errorMsg.style.display = 'block';
+    return;
+  }
+
+  sealBtn.disabled = true;
+  sealBtn.textContent = 'Sealing…';
+  copyBtn.style.display = 'none';
+  output.classList.add('empty');
+  output.textContent = 'Writing…';
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [
+          {
+            role: "user",
+            content: `Turn these rough notes into a polished, ${tone}-toned email. Keep the sender's actual intent and any specific facts, but improve clarity, structure, and tone. Include a short subject line at the top formatted as "Subject: ...", then a blank line, then the email body. Do not add a signature name unless one was given. Notes:\n\n${notes}`
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+    const text = (data.content || [])
+      .map(block => block.type === "text" ? block.text : "")
+      .join("\n")
+      .trim();
+
+    if(!text) throw new Error("empty response");
+
+    output.classList.remove('empty');
+    output.textContent = text;
+    wordcount.textContent = text.split(/\s+/).filter(Boolean).length + ' words';
+    copyBtn.style.display = 'inline-block';
+  } catch (err) {
+    output.classList.add('empty');
+    output.textContent = 'Your polished email will appear here.';
+    errorMsg.style.display = 'block';
+  } finally {
+    sealBtn.disabled = false;
+    sealBtn.textContent = 'Polish it';
+  }
+});
+
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(output.textContent);
+  copyBtn.textContent = 'Copied';
+  setTimeout(()=>copyBtn.textContent = 'Copy email', 1400);
+});
+</script>
+</body>
+</html>
